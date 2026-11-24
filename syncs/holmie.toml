@@ -1162,12 +1162,12 @@ env_file_path = "/etc/komodo/env/protomaps-holmie.env"
 ##
 
 [[stack]]
-name = "sistersnsons-holmie"
+name = "sistersnsonscom-holmie"
 tags = ["holmie", "criticality: 5"]
 [stack.config]
 server = "holmie"
-project_name = "sistersnsons-holmie"
+project_name = "sistersnsonscom-holmie"
 linked_repo = "compose_main"
-run_directory = "sistersnsons"
+run_directory = "sistersnsonscom"
 additional_env_files = ["/etc/komodo/domain.env"]
-env_file_path = "/etc/komodo/env/sistersnsons-holmie.env"
+env_file_path = "/etc/komodo/env/sistersnsonscom-holmie.env"
