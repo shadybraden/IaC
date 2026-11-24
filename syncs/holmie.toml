@@ -1169,5 +1169,3 @@ server = "holmie"
 project_name = "sistersnsonscom-holmie"
 linked_repo = "compose_main"
 run_directory = "sistersnsonscom"
-additional_env_files = ["/etc/komodo/domain.env"]
-env_file_path = "/etc/komodo/env/sistersnsonscom-holmie.env"
