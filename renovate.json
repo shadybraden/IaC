@@ -30,7 +30,8 @@
     {
       "matchPackageNames": ["quay.io/fedora/fedora-coreos"],
       "matchDatasources": ["docker"],
-      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d{8})\\.(?<patch>\\d+)\\.(?<build>\\d+)$"
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d{8})\\.(?<patch>\\d+)\\.(?<build>\\d+)$",
+      "sourceUrl": "https://fedoraproject.org/coreos/release-notes/?arch=x86_64&stream=stable"
     },
     {
       "matchDatasources": ["custom.fcos-stable"],
