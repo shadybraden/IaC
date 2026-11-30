@@ -28,12 +28,6 @@
       "sourceUrl": "https://alpinelinux.org/releases/"
     },
     {
-      "matchPackageNames": ["quay.io/fedora/fedora-coreos"],
-      "matchDatasources": ["docker"],
-      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d{8})\\.(?<patch>\\d+)\\.(?<build>\\d+)$",
-      "sourceUrl": "https://fedoraproject.org/coreos/release-notes/?arch=x86_64&stream=stable"
-    },
-    {
       "matchDatasources": ["custom.fcos-stable"],
       "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d{8})\\.(?<patch>\\d+)\\.(?<build>\\d+)$"
     }
@@ -43,7 +37,7 @@
       "defaultRegistryUrlTemplate": "https://builds.coreos.fedoraproject.org/streams/stable.json",
       "format": "json",
       "transformTemplates": [
-        "{\"releases\": [{\"version\": architectures.x86_64.artifacts.metal.release}], \"homepage\": \"https://fedoraproject.org/coreos/\"}"
+        "{\"releases\": [{\"version\": architectures.x86_64.artifacts.metal.release}], \"homepage\": \"https://fedoraproject.org/coreos/\", \"sourceUrl\": \"https://fedoraproject.org/coreos/release-notes/?arch=x86_64&stream=stable\"}"
       ]
     }
   },
