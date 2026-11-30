@@ -446,19 +446,6 @@ env_file_path = "/etc/komodo/env/factorio-holmie.env"
 ##
 
 [[stack]]
-name = "anubis-holmie"
-tags = ["holmie", "criticality: 5"]
-[stack.config]
-server = "holmie"
-project_name = "anubis-holmie"
-linked_repo = "compose_main"
-run_directory = "anubis"
-additional_env_files = ["/etc/komodo/domain.env"]
-env_file_path = "/etc/komodo/env/anubis-holmie.env"
-
-##
-
-[[stack]]
 name = "it-tools-holmie"
 tags = ["holmie", "criticality: 5"]
 [stack.config]
@@ -481,19 +468,6 @@ linked_repo = "compose_main"
 run_directory = "actualbudget"
 additional_env_files = ["/etc/komodo/domain.env"]
 env_file_path = "/etc/komodo/env/actualbudget-holmie.env"
-
-##
-
-[[stack]]
-name = "grafana-holmie"
-tags = ["holmie", "criticality: 5"]
-[stack.config]
-server = "holmie"
-project_name = "grafana-holmie"
-linked_repo = "compose_main"
-run_directory = "grafana"
-additional_env_files = ["/etc/komodo/domain.env"]
-env_file_path = "/etc/komodo/env/grafana-holmie.env"
 
 ##
 
@@ -723,19 +697,6 @@ env_file_path = "/etc/komodo/env/frigate-notify-holmie.env"
 ##
 
 [[stack]]
-name = "bluehood-holmie"
-tags = ["holmie", "criticality: 5"]
-[stack.config]
-server = "holmie"
-project_name = "bluehood-holmie"
-linked_repo = "compose_main"
-run_directory = "bluehood"
-additional_env_files = ["/etc/komodo/domain.env"]
-env_file_path = "/etc/komodo/env/bluehood-holmie.env"
-
-##
-
-[[stack]]
 name = "seerr-holmie"
 tags = ["holmie", "criticality: 4"]
 [stack.config]
@@ -831,19 +792,6 @@ env_file_path = "/etc/komodo/env/forgejo_actions-holmie.env"
 ##
 
 [[stack]]
-name = "chronoframe-holmie"
-tags = ["holmie", "criticality: 5"]
-[stack.config]
-server = "holmie"
-project_name = "chronoframe-holmie"
-linked_repo = "compose_main"
-run_directory = "chronoframe"
-additional_env_files = ["/etc/komodo/domain.env"]
-env_file_path = "/etc/komodo/env/chronoframe-holmie.env"
-
-##
-
-[[stack]]
 name = "grimmory-holmie"
 tags = ["holmie", "criticality: 5"]
 [stack.config]
@@ -853,19 +801,6 @@ linked_repo = "compose_main"
 run_directory = "grimmory"
 additional_env_files = ["/etc/komodo/domain.env"]
 env_file_path = "/etc/komodo/env/grimmory-holmie.env"
-
-##
-
-[[stack]]
-name = "docmost-holmie"
-tags = ["holmie", "criticality: 6"]
-[stack.config]
-server = "holmie"
-project_name = "docmost-holmie"
-linked_repo = "compose_main"
-run_directory = "docmost"
-additional_env_files = ["/etc/komodo/domain.env"]
-env_file_path = "/etc/komodo/env/docmost-holmie.env"
 
 ##
 
@@ -947,23 +882,6 @@ env_file_path = "/etc/komodo/env/radicale-holmie.env"
 ##
 
 [[stack]]
-name = "immich-public-holmie"
-tags = ["holmie", "criticality: 1"]
-[stack.config]
-server = "holmie"
-project_name = "immich-public-holmie"
-linked_repo = "compose_main"
-run_directory = "immich-public"
-additional_env_files = ["/etc/komodo/domain.env"]
-env_file_path = "/etc/komodo/env/immich-public-holmie.env"
-compose_cmd_wrapper = """
-export INFISICAL_TOKEN=$(infisical login --domain="[[INFISICAL_URL]]" --method=universal-auth --client-id="[[INFISICAL_ID]]" --client-secret="[[INFISICAL_SECRET]]" --silent --plain) && \
-infisical run --env=prod --path=/immich-public --domain=[[INFISICAL_URL]] --token=$INFISICAL_TOKEN --projectId=[[INFISICAL_WORKSPACE]] -- [[COMPOSE_COMMAND]]
-"""
-
-##
-
-[[stack]]
 name = "invidious-holmie"
 tags = ["holmie", "criticality: 5"]
 [stack.config]
@@ -1011,87 +929,6 @@ infisical run --env=prod --path=/kener --domain=[[INFISICAL_URL]] --token=$INFIS
 ##
 
 [[stack]]
-name = "neko-holmie"
-tags = ["holmie", "criticality: 5"]
-[stack.config]
-server = "holmie"
-project_name = "neko-holmie"
-linked_repo = "compose_main"
-run_directory = "neko"
-additional_env_files = ["/etc/komodo/domain.env"]
-env_file_path = "/etc/komodo/env/neko-holmie.env"
-compose_cmd_wrapper = """
-export INFISICAL_TOKEN=$(infisical login --domain="[[INFISICAL_URL]]" --method=universal-auth --client-id="[[INFISICAL_ID]]" --client-secret="[[INFISICAL_SECRET]]" --silent --plain) && \
-infisical run --env=prod --path=/neko --domain=[[INFISICAL_URL]] --token=$INFISICAL_TOKEN --projectId=[[INFISICAL_WORKSPACE]] -- [[COMPOSE_COMMAND]]
-"""
-
-##
-
-[[stack]]
-name = "odoo-holmie"
-tags = ["holmie", "criticality: 1"]
-[stack.config]
-server = "holmie"
-project_name = "odoo-holmie"
-linked_repo = "compose_main"
-run_directory = "odoo"
-additional_env_files = ["/etc/komodo/domain.env"]
-env_file_path = "/etc/komodo/env/odoo-holmie.env"
-compose_cmd_wrapper = """
-export INFISICAL_TOKEN=$(infisical login --domain="[[INFISICAL_URL]]" --method=universal-auth --client-id="[[INFISICAL_ID]]" --client-secret="[[INFISICAL_SECRET]]" --silent --plain) && \
-infisical run --env=prod --path=/odoo --domain=[[INFISICAL_URL]] --token=$INFISICAL_TOKEN --projectId=[[INFISICAL_WORKSPACE]] -- [[COMPOSE_COMMAND]]
-"""
-
-##
-
-[[stack]]
-name = "artifactory-holmie"
-tags = ["holmie", "criticality: 6"]
-[stack.config]
-server = "holmie"
-project_name = "artifactory-holmie"
-linked_repo = "compose_main"
-run_directory = "artifactory"
-additional_env_files = ["/etc/komodo/domain.env"]
-env_file_path = "/etc/komodo/env/artifactory-holmie.env"
-compose_cmd_wrapper = """
-export INFISICAL_TOKEN=$(infisical login --domain="[[INFISICAL_URL]]" --method=universal-auth --client-id="[[INFISICAL_ID]]" --client-secret="[[INFISICAL_SECRET]]" --silent --plain) && \
-infisical run --env=prod --path=/artifactory --domain=[[INFISICAL_URL]] --token=$INFISICAL_TOKEN --projectId=[[INFISICAL_WORKSPACE]] -- [[COMPOSE_COMMAND]]
-"""
-
-##
-
-[[stack]]
-name = "easyappointments-holmie"
-tags = ["holmie", "criticality: 1"]
-[stack.config]
-server = "holmie"
-project_name = "easyappointments-holmie"
-linked_repo = "compose_main"
-run_directory = "easyappointments"
-additional_env_files = ["/etc/komodo/domain.env"]
-env_file_path = "/etc/komodo/env/easyappointments-holmie.env"
-compose_cmd_wrapper = """
-export INFISICAL_TOKEN=$(infisical login --domain="[[INFISICAL_URL]]" --method=universal-auth --client-id="[[INFISICAL_ID]]" --client-secret="[[INFISICAL_SECRET]]" --silent --plain) && \
-infisical run --env=prod --path=/easyappointments --domain=[[INFISICAL_URL]] --token=$INFISICAL_TOKEN --projectId=[[INFISICAL_WORKSPACE]] -- [[COMPOSE_COMMAND]]
-"""
-
-##
-
-[[stack]]
-name = "gitlab-holmie"
-tags = ["holmie", "criticality: 1"]
-[stack.config]
-server = "holmie"
-project_name = "gitlab-holmie"
-linked_repo = "compose_main"
-run_directory = "gitlab"
-additional_env_files = ["/etc/komodo/domain.env"]
-env_file_path = "/etc/komodo/env/gitlab-holmie.env"
-
-##
-
-[[stack]]
 name = "squid-holmie"
 tags = ["holmie", "criticality: 3"]
 [stack.config]
@@ -1099,49 +936,3 @@ server = "holmie"
 project_name = "squid-holmie"
 linked_repo = "compose_main"
 run_directory = "squid"
-##
-
-[[stack]]
-name = "taskview-holmie"
-tags = ["holmie", "criticality: 4"]
-[stack.config]
-server = "holmie"
-project_name = "taskview-holmie"
-linked_repo = "compose_main"
-run_directory = "taskview"
-additional_env_files = ["/etc/komodo/domain.env"]
-env_file_path = "/etc/komodo/env/taskview-holmie.env"
-compose_cmd_wrapper = """
-export INFISICAL_TOKEN=$(infisical login --domain="[[INFISICAL_URL]]" --method=universal-auth --client-id="[[INFISICAL_ID]]" --client-secret="[[INFISICAL_SECRET]]" --silent --plain) && \
-infisical run --env=prod --path=/taskview --domain=[[INFISICAL_URL]] --token=$INFISICAL_TOKEN --projectId=[[INFISICAL_WORKSPACE]] -- [[COMPOSE_COMMAND]]
-"""
-
-##
-
-[[stack]]
-name = "christmas-community-holmie"
-tags = ["holmie", "criticality: 1"]
-[stack.config]
-server = "holmie"
-project_name = "christmas-community-holmie"
-linked_repo = "compose_main"
-run_directory = "christmas-community"
-additional_env_files = ["/etc/komodo/domain.env"]
-env_file_path = "/etc/komodo/env/christmas-community-holmie.env"
-compose_cmd_wrapper = """
-export INFISICAL_TOKEN=$(infisical login --domain="[[INFISICAL_URL]]" --method=universal-auth --client-id="[[INFISICAL_ID]]" --client-secret="[[INFISICAL_SECRET]]" --silent --plain) && \
-infisical run --env=prod --path=/christmas-community --domain=[[INFISICAL_URL]] --token=$INFISICAL_TOKEN --projectId=[[INFISICAL_WORKSPACE]] -- [[COMPOSE_COMMAND]]
-"""
-
-##
-
-[[stack]]
-name = "protomaps-holmie"
-tags = ["holmie", "criticality: 1"]
-[stack.config]
-server = "holmie"
-project_name = "protomaps-holmie"
-linked_repo = "compose_main"
-run_directory = "protomaps"
-additional_env_files = ["/etc/komodo/domain.env"]
-env_file_path = "/etc/komodo/env/protomaps-holmie.env"
