@@ -936,3 +936,16 @@ server = "holmie"
 project_name = "squid-holmie"
 linked_repo = "compose_main"
 run_directory = "squid"
+
+##
+
+[[stack]]
+name = "grype-mirror-holmie"
+tags = ["holmie", "criticality: 3"]
+[stack.config]
+server = "holmie"
+project_name = "grype-mirror-holmie"
+linked_repo = "compose_main"
+run_directory = "grype-mirror"
+additional_env_files = ["/etc/komodo/domain.env"]
+env_file_path = "/etc/komodo/env/grype-mirror-holmie.env"
