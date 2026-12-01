@@ -1,0 +1,21 @@
+---
+- name: Configure Grype dl
+
+  block:
+    - name: Clone IaC repo
+      ansible.builtin.git:
+        repo: "https://git.holmlab.org/shady/IaC"
+        dest: "/data/config_storage/IaC"
+        version: "main"
+        force: yes
+        update: yes
+    - name: Setup cron
+      ansible.builtin.cron:
+        name: "At 00:53, every day"
+        minute: "53"
+        hour: "0"
+        day: "*"
+        month: "*"
+        weekday: "*"
+        job: "/data/config_storage/IaC/roles/grype-mirror/files/dl.sh"
+        state: present
