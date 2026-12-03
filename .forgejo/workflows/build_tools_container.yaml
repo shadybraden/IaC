@@ -2,6 +2,7 @@ name: Use buildah to make an image
 
 on:
   push:
+    branches: [main]
     paths:
       - 'containers/Dockerfile.tools_container'
   schedule:
