@@ -30,6 +30,11 @@
     {
       "matchDatasources": ["custom.fcos-stable"],
       "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d{8})\\.(?<patch>\\d+)\\.(?<build>\\d+)$"
+    },
+    {
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["quay.io/fedora/fedora-coreos"],
+      "enabled": false
     }
   ],
   "customDatasources": {
@@ -69,7 +74,7 @@
     {
       "customType": "regex",
       "managerFilePatterns": [
-        "(^|/)Dockerfile$"
+        "/(^|/)Dockerfile[^/]*$/"
       ],
       "matchStrings": [
         "#\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)(?:\\s+versioning=(?<versioning>\\S+))?\\s*\\n\\s*ARG\\s+\\S+=(?<currentValue>\\S+)"
