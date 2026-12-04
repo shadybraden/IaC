@@ -1,0 +1,18 @@
+# Reuses the Grype workflows from shady/compose. Scans the images in this repo's
+# compose.yaml and Dockerfiles on each PR.
+name: Grype
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+
+jobs:
+  Grype:
+    if: github.event.action != 'labeled'
+    uses: shady/compose/.forgejo/workflows/grype.yaml@main
+    secrets: inherit
+
+  Grype-Diff:
+    if: github.event.action == 'labeled' && github.event.label.name == 'grype-diff'
+    uses: shady/compose/.forgejo/workflows/grype_diff.yaml@main
+    secrets: inherit
