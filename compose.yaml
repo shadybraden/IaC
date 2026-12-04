@@ -14,4 +14,4 @@ services:
     image: php:8.6.0
   FCOS:
     # renovate: datasource=custom.fcos-stable depName=fcos-stable
-    image: quay.io/fedora/fedora-coreos:45.20261030.3.1
+    image: quay.io/fedora/fedora-coreos:45.20261118.3.1
