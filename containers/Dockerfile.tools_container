@@ -4,6 +4,7 @@ FROM alpine:3.25.0
 RUN apk add bash sudo wget
 RUN wget -qO- 'https://artifacts-cli.infisical.com/setup.apk.sh' | sudo sh
 
+RUN apk update
 RUN apk upgrade --no-cache
 RUN apk add git python3 py3-pip nodejs npm openssh curl docker-cli docker jq openrc grype buildah podman clamav infisical qemu-aarch64 unzip gcompat
 
