@@ -4,16 +4,18 @@ FROM alpine:3.25.0
 RUN apk add bash sudo wget
 RUN wget -qO- 'https://artifacts-cli.infisical.com/setup.apk.sh' | sudo sh
 
-RUN apk update
-RUN apk upgrade --no-cache
-RUN apk add git python3 py3-pip nodejs npm openssh curl docker-cli docker jq openrc grype buildah podman clamav infisical qemu-aarch64 unzip gcompat
+RUN apk update && \
+    apk upgrade --no-cache && \
+    apk add --no-cache git python3 py3-pip nodejs npm openssh curl docker-cli docker jq openrc grype buildah podman clamav infisical qemu-aarch64 unzip gcompat
 
 # from: https://www.jeffgeerling.com/blog/2023/how-solve-error-externally-managed-environment-when-installing-pip3/
 RUN rm -rf /usr/lib/python3.14/EXTERNALLY-MANAGED
 RUN pip3 install ansible
 
 # install dclint (docker-compose linter) globally so npx doesn't re-download it every run
-RUN npm install -g dclint@3.1.0
+# renovate: datasource=npm depName=dclint
+ARG DCLINT_VERSION=3.1.0
+RUN npm install -g dclint@${DCLINT_VERSION}
 
 # install UDS
 # renovate: datasource=github-tags depName=defenseunicorns/uds-cli
