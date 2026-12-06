@@ -192,7 +192,9 @@ container:
   # Whether to use privileged mode or not when launching task containers (privileged mode is required for Docker-in-Docker).
   privileged: true
   # And other options to be used when the container is started (e.g., --volume /etc/ssl/certs:/etc/ssl/certs:ro).
-  options:
+  # /var/tmp must not be on overlayfs: buildah mounts an overlay with its upperdir there for the build context,
+  # and the kernel rejects that with EINVAL.
+  options: "--tmpfs /var/tmp"
   # The parent directory of a job's working directory.
   # If it's empty, /workspace will be used.
   workdir_parent:
