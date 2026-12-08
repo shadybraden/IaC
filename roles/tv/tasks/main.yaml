@@ -25,6 +25,12 @@
         state: present
         remote: flathub
 
+    - name: Install Moonfin desktop flatpack
+      community.general.flatpak:
+        name: io.moonfin.moonfin
+        state: present
+        remote: flathub
+
     - name: Install FCast flatpack
       community.general.flatpak:
         name: org.fcast.Receiver
