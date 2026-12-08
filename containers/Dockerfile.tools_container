@@ -19,7 +19,7 @@ RUN npm install -g dclint@${DCLINT_VERSION}
 
 # install UDS
 # renovate: datasource=github-tags depName=defenseunicorns/uds-cli
-ARG UDS_VERSION=v0.42.0
+ARG UDS_VERSION=v0.43.0
 ENV UDS_VERSION=${UDS_VERSION}
 RUN curl -fsSL "https://github.com/defenseunicorns/uds-cli/releases/download/${UDS_VERSION}/uds-cli_${UDS_VERSION}_Linux_amd64" -o /usr/local/bin/uds \
     && chmod +x /usr/local/bin/uds \
