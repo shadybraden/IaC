@@ -23,6 +23,11 @@
       "commitMessagePrefix": "🤏"
     },
     {
+      "matchPackageNames": ["docker.io/keycloak/keycloak"],
+      "matchDatasources": ["docker"],
+      "sourceUrl": "https://github.com/keycloak/keycloak/releases"
+    },
+    {
       "matchPackageNames": ["alpine"],
       "matchDatasources": ["docker"],
       "sourceUrl": "https://alpinelinux.org/releases/"
