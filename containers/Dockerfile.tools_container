@@ -25,7 +25,11 @@ RUN curl -fsSL "https://github.com/defenseunicorns/uds-cli/releases/download/${U
     && chmod +x /usr/local/bin/uds \
     && uds version
 
-RUN curl -fsSL https://install.atomdrift.org/isomer.sh | sh
+# install isomer
+# renovate: datasource=github-releases depName=atomdrift-project/isomer
+ARG ISOMER_VERSION=0.5.0
+ENV ISOMER_VERSION=${ISOMER_VERSION}
+RUN curl -fsSL https://install.atomdrift.org/isomer.sh | sh -s -- --version "${ISOMER_VERSION}"
 
 # install VirusTotal CLI
 # renovate: datasource=github-tags depName=VirusTotal/vt-cli
