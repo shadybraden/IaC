@@ -16,4 +16,4 @@ services:
     # renovate: datasource=custom.fcos-stable depName=fcos-stable
     image: quay.io/fedora/fedora-coreos:45.20261118.3.1
   Keycloak:
-    image: docker.io/keycloak/keycloak:26.8.2
+    image: docker.io/keycloak/keycloak:26.8.3
