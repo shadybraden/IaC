@@ -33,7 +33,7 @@ RUN curl -fsSL https://install.atomdrift.org/isomer.sh | sh -s -- --version "${I
 
 # install VirusTotal CLI
 # renovate: datasource=github-tags depName=VirusTotal/vt-cli
-ARG VTCLI_VERSION=1.3.1
+ARG VTCLI_VERSION=1.4.0
 ENV VTCLI_VERSION=${VTCLI_VERSION}
 RUN curl -fsSL "https://github.com/VirusTotal/vt-cli/releases/download/${VTCLI_VERSION}/Linux64.zip" -o /tmp/vt.zip && \
     unzip -j /tmp/vt.zip -d /tmp/vt && \
