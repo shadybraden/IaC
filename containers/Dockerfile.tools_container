@@ -27,7 +27,7 @@ RUN curl -fsSL "https://github.com/defenseunicorns/uds-cli/releases/download/${U
 
 # install isomer
 # renovate: datasource=github-releases depName=atomdrift-project/isomer
-ARG ISOMER_VERSION=0.6.0
+ARG ISOMER_VERSION=0.7.0
 ENV ISOMER_VERSION=${ISOMER_VERSION}
 RUN curl -fsSL https://install.atomdrift.org/isomer.sh | sh -s -- --version "${ISOMER_VERSION}"
 
