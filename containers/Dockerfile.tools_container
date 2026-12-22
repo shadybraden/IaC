@@ -25,6 +25,14 @@ RUN curl -fsSL "https://github.com/defenseunicorns/uds-cli/releases/download/${U
     && chmod +x /usr/local/bin/uds \
     && uds version
 
+# install Rust toolchain (isomer 0.7.0 has no musl binary, so the installer builds from source and needs Rust 1.97+)
+ENV RUSTUP_HOME=/usr/local/rustup \
+    CARGO_HOME=/usr/local/cargo \
+    PATH=/usr/local/cargo/bin:$PATH
+RUN apk add build-base && \
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable && \
+    rustc --version
+
 # install isomer
 # renovate: datasource=github-releases depName=atomdrift-project/isomer
 ARG ISOMER_VERSION=0.7.0
